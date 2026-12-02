@@ -204,7 +204,9 @@ def distill_ngrams_from_lexicon(
 
                 eos_lp = torch.logsumexp(logp[:, eos_dev], dim=-1).cpu().numpy()
                 for r, w1 in enumerate(batch_w):
-                    if float(eos_lp[r]) >= -2.85 and len(w1) <= 4:
+                    # A lone syllable is read as sentence-final whenever it is typed after a commit
+                    # (contextual_suggestions), so a single-char `$` bonus outranks far more frequent chars.
+                    if float(eos_lp[r]) >= -2.85 and 2 <= len(w1) <= 4:
                         pure_map[f"{w1}$"] = eos_to_rear_scale(float(eos_lp[r]))
                         rear_cnt += 1
 

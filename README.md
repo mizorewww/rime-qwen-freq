@@ -6,7 +6,7 @@ Offline unigram word-frequency calibration, Bayesian domain log-odds boosting, a
 
 ## Pre-built Assets
 
-Download ready-to-use `.dict.yaml.gz` tables (`cs_ai`, `zhwiki`, `zhwiktionary`, `moegirl`, `web_slang`, `wanxiang_mixed`, `rime_ice.en`, `rime_ice.en_ext`) and the standalone `qwen14b-zh-hans.gram.gz` (`9.4 MiB`, `1,031,842` keys distilled from `Qwen/Qwen3-14B-Base`) from [Releases](https://github.com/mizorewww/rime-qwen-freq/releases/latest).
+Download ready-to-use `.dict.yaml.gz` tables (`cs_ai`, `zhwiki`, `zhwiktionary`, `moegirl`, `web_slang`, `wanxiang_mixed`, `rime_ice.en`, `rime_ice.en_ext`) and the standalone `qwen14b-zh-hans.gram.gz` (`9.4 MiB`, `1,031,781` keys distilled from `Qwen/Qwen3-14B-Base`) from [Releases](https://github.com/mizorewww/rime-qwen-freq/releases/latest).
 
 ## Benchmark (`bench/bench_cases.tsv`, 142 inputs, 0-`userdb`)
 
@@ -14,7 +14,7 @@ Download ready-to-use `.dict.yaml.gz` tables (`cs_ai`, `zhwiki`, `zhwiktionary`,
 |---|---:|---:|---:|---:|---:|
 | Baseline (uncalibrated dicts + stock `.gram`) | `38.03%` | `22.5%` | `40.0%` | `65.38%` | 400.8 MiB |
 | + 14B Dicts & CS Lift | `88.73%` | `82.5%` | `100.0%` | `96.28%` | 400.8 MiB |
-| + Pure 14B `.gram` (`qwen14b-zh-hans`) | `90.85%` | `85.0%` | `100.0%` | `97.52%` | **11.4 MiB** |
+| + Pure 14B `.gram` (`qwen14b-zh-hans`) | `91.55%` | `87.5%` | `100.0%` | `97.66%` | **11.4 MiB** |
 | + Hybrid Cleaned + 14B `.gram` | **`92.25%`** | **`95.0%`** | **`100.0%`** | **`97.79%`** | 385.5 MiB |
 
 ## Usage

@@ -6,7 +6,7 @@
 
 ## 成品下载
 
-无需配置 Python 或 GPU，可直接在 [Releases](https://github.com/mizorewww/rime-qwen-freq/releases/latest) 下载基于 `Qwen/Qwen3-14B-Base` 构建的词表（`cs_ai`、`zhwiki`、`zhwiktionary`、`moegirl`、`web_slang`、`wanxiang_mixed`、`rime_ice.en`、`rime_ice.en_ext`）与独立语法模型 `qwen14b-zh-hans.gram.gz`（压缩包 `9.4 MiB`，解压 `11.4 MiB`，含 `1,031,842` 条高 PMI 搭配与句尾 `$` 标记）。
+无需配置 Python 或 GPU，可直接在 [Releases](https://github.com/mizorewww/rime-qwen-freq/releases/latest) 下载基于 `Qwen/Qwen3-14B-Base` 构建的词表（`cs_ai`、`zhwiki`、`zhwiktionary`、`moegirl`、`web_slang`、`wanxiang_mixed`、`rime_ice.en`、`rime_ice.en_ext`）与独立语法模型 `qwen14b-zh-hans.gram.gz`（压缩包 `9.4 MiB`，解压 `11.4 MiB`，含 `1,031,781` 条高 PMI 搭配与句尾 `$` 标记）。
 
 ## 基准评测（`bench/bench_cases.tsv`，142 条，零 `userdb` 沙箱）
 
@@ -14,7 +14,7 @@
 |---|---:|---:|---:|---:|---:|
 | 原方案基线（未校准扩展词表 + 原版 `.gram`） | `38.03%` | `22.5%` | `40.0%` | `65.38%` | 400.8 MiB |
 | + 14B 词表校准与 CS 增益 | `88.73%` | `82.5%` | `100.0%` | `96.28%` | 400.8 MiB |
-| + 纯 14B `.gram`（`qwen14b-zh-hans`） | `90.85%` | `85.0%` | `100.0%` | `97.52%` | **11.4 MiB** |
+| + 纯 14B `.gram`（`qwen14b-zh-hans`） | `91.55%` | `87.5%` | `100.0%` | `97.66%` | **11.4 MiB** |
 | + 同音错搭清洗 + 14B 融合 `.gram` | **`92.25%`** | **`95.0%`** | **`100.0%`** | **`97.79%`** | 385.5 MiB |
 
 ## 用法
